@@ -8,7 +8,7 @@ RAW = DATA / "12_maternal_health_risk_train.csv"
 
 
 def clean(raw_path=RAW):
-    df = pd.read_csv(raw_path).drop_duplicates()
+    df = pd.read_csv(raw_path)
     df = df[df["HeartRate"] >= 40]  # HeartRate = 7 is a data-entry error
     df["RiskLevel"] = df["RiskLevel"].replace({"low risk": "not high risk", "mid risk": "not high risk"})
     return df.reset_index(drop=True)
